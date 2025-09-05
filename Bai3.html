@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Days in Month & Leap Year</title>
+  </head>
+  <body>
+    <script>
+      function checkDaysInMonth() {
+        let input = prompt("Enter month/year (MM/yyyy):");
+        let parts = input.split("/");
+
+        if (parts.length !== 2) {
+          alert("Invalid format.");
+          return;
+        }
+
+        let month = parseInt(parts[0]);
+        let year = parseInt(parts[1]);
+
+        if (isNaN(month) || isNaN(year) || month < 1 || month > 12) {
+          alert("Invalid month or year.");
+          return;
+        }
+
+        let isLeap = false;
+        if (year % 4 === 0) {
+          if (year % 100 === 0) {
+            if (year % 400 === 0) {
+              isLeap = true;
+            }
+          } else {
+            isLeap = true;
+          }
+        }
+
+        let days = 0;
+        switch (month) {
+          case 1:
+          case 3:
+          case 5:
+          case 7:
+          case 8:
+          case 10:
+          case 12:
+            days = 31;
+            break;
+          case 4:
+          case 6:
+          case 9:
+          case 11:
+            days = 30;
+            break;
+          case 2:
+            days = isLeap ? 29 : 28;
+            break;
+        }
+
+        alert("Month " + month + "/" + year + " has " + days + " days.");
+        alert(
+          isLeap ? "This year is a leap year." : "This year is not a leap year."
+        );
+      }
+
+      checkDaysInMonth();
+    </script>
+  </body>
+</html>

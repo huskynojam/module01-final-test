@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Worker Management</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 30px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 8px;
+        text-align: left;
+      }
+      th {
+        background-color: #f2f2f2;
+      }
+      form input {
+        margin: 5px;
+        padding: 6px;
+      }
+      form button {
+        margin-top: 10px;
+        padding: 8px 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Add New Worker</h2>
+    <form id="workerForm">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="date" id="birthdate" required />
+      <input type="text" id="address" placeholder="Address" required />
+      <input type="number" id="salary" placeholder="Salary" required />
+      <input type="text" id="position" placeholder="Position" required />
+      <button type="button" onclick="addWorker()">Add Worker</button>
+    </form>
+    <br />
+    <button onclick="displayWorkers()">Show Sorted List by Name</button>
+
+    <table id="workerTable">
+      <thead>
+        <tr>
+          <th>STT</th>
+          <th>Full Name</th>
+          <th>Birthdate</th>
+          <th>Address</th>
+          <th>Salary</th>
+          <th>Position</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <script>
+      class Worker {
+        constructor(id, name, birthdate, address, salary, position) {
+          this.id = id;
+          this.name = name;
+          this.birthdate = birthdate;
+          this.address = address;
+          this.salary = salary;
+          this.position = position;
+        }
+      }
+
+      let workers = [
+        new Worker(
+          1,
+          "Nguyen Van A",
+          "1990-05-12",
+          "Hanoi",
+          8000000,
+          "Mechanic"
+        ),
+        new Worker(
+          2,
+          "Nguyen Van B",
+          "1992-08-20",
+          "Da Nang",
+          8500000,
+          "Technician"
+        ),
+        new Worker(
+          3,
+          "Le Van C",
+          "1988-03-15",
+          "Ho Chi Minh City",
+          9000000,
+          "Manager"
+        ),
+        new Worker(4, "Pham Thi D", "1995-12-01", "Can Tho", 7500000, "Welder"),
+      ];
+
+      function displayWorkers() {
+        let sorted = workers.sort((a, b) => a.name.localeCompare(b.name));
+        let tbody = document.querySelector("#workerTable tbody");
+        tbody.innerHTML = "";
+
+        sorted.forEach((worker, index) => {
+          let row = `<tr>
+          <td>${index + 1}</td>
+          <td>${worker.name}</td>
+          <td>${worker.birthdate}</td>
+          <td>${worker.address}</td>
+          <td>${worker.salary.toLocaleString()} VND</td>
+          <td>${worker.position}</td>
+        </tr>`;
+          tbody.innerHTML += row;
+        });
+      }
+
+      function addWorker() {
+        let name = document.getElementById("name").value;
+        let birthdate = document.getElementById("birthdate").value;
+        let address = document.getElementById("address").value;
+        let salary = parseFloat(document.getElementById("salary").value);
+        let position = document.getElementById("position").value;
+
+        if (name && birthdate && address && !isNaN(salary) && position) {
+          let newId = workers.length + 1;
+          let newWorker = new Worker(
+            newId,
+            name,
+            birthdate,
+            address,
+            salary,
+            position
+          );
+          workers.push(newWorker);
+          displayWorkers();
+          document.getElementById("workerForm").reset();
+        } else {
+          alert("Please fill in all fields correctly!");
+        }
+      }
+    </script>
+  </body>
+</html>

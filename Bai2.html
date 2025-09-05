@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Perfect Number Checker</title>
+  </head>
+  <body>
+    <script>
+      function isPerfectNumber() {
+        let input = prompt("Enter a positive number:");
+        let num = parseInt(input);
+
+        if (isNaN(num) || num <= 0) {
+          alert("Invalid input.");
+          return;
+        }
+
+        let sum = 0;
+        for (let i = 1; i < num; i++) {
+          if (num % i === 0) {
+            sum += i;
+          }
+        }
+
+        if (sum === num) {
+          alert(num + " is a perfect number.");
+        } else {
+          alert(num + " is not a perfect number.");
+        }
+      }
+
+      isPerfectNumber();
+    </script>
+  </body>
+</html>

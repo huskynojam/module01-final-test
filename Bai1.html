@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Average of Numbers Divisible by 3</title>
+  </head>
+  <body>
+    <script>
+      function averageDivisibleBy3() {
+        let input = prompt("Enter numbers:");
+        let parts = input.split(",");
+        let numbers = [];
+
+        for (let i = 0; i < parts.length; i++) {
+          let num = parseInt(parts[i]);
+          if (!isNaN(num)) {
+            numbers.push(num);
+          }
+        }
+
+        if (numbers.length > 50) {
+          alert("Maximum allowed is 50.");
+          return;
+        }
+
+        alert("Array entered: " + numbers.join(", "));
+
+        let sum = 0;
+        let count = 0;
+        for (let i = 0; i < numbers.length; i++) {
+          if (numbers[i] % 3 === 0) {
+            sum += numbers[i];
+            count++;
+          }
+        }
+
+        if (count === 0) {
+          alert("No numbers divisible by 3.");
+        } else {
+          let average = sum / count;
+          alert("Average of numbers divisible by 3: " + average.toFixed(2));
+        }
+      }
+
+      averageDivisibleBy3();
+    </script>
+  </body>
+</html>
